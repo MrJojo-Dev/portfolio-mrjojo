@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MrJojo — Portfolio</title>
+  <link rel="canonical" href="https://portfolio-mrjojo.vercel.app/" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060812;
+      --card: #0d1225;
+      --accent: #00f0ff;
+      --accent2: #ff3cac;
+      --accent3: #7b2fff;
+      --text: #e8eaf6;
+      --muted: #5a6080;
+      --glow: 0 0 24px rgba(0,240,255,0.35);
+      --glow2: 0 0 24px rgba(255,60,172,0.35);
+    }
+
+```
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND GRID ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── SCANLINE ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(6,8,18,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,240,255,0.1);
+}
+
+.nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+#hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+.orb1 { width: 500px; height: 500px; background: rgba(0,240,255,0.12); top: -100px; left: -150px; animation: drift 8s ease-in-out infinite alternate; }
+.orb2 { width: 400px; height: 400px; background: rgba(255,60,172,0.12); bottom: -80px; right: -100px; animation: drift 10s ease-in-out infinite alternate-reverse; }
+.orb3 { width: 300px; height: 300px; background: rgba(123,47,255,0.1); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse 5s ease-in-out infinite; }
+
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(40px); } }
+@keyframes pulse { 0%,100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); } }
+
+.hero-tag {
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.2s forwards;
+}
+
+.hero-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+  text-shadow: none;
+}
+
+.hero-subtitle {
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.badge {
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.badge-cyan  { border: 1px solid var(--accent); color: var(--accent); background: rgba(0,240,255,0.07); }
+.badge-pink  { border: 1px solid var(--accent2); color: var(--accent2); background: rgba(255,60,172,0.07); }
+.badge-purple{ border: 1px solid var(--accent3); color: var(--accent3); background: rgba(123,47,255,0.07); }
+
+.hero-scroll {
+  margin-top: 3.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s forwards;
+}
+.hero-scroll span {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  margin: 0.5rem auto 0;
+  animation: scrollLine 1.5s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.4; transform: scaleY(0.6); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+section { position: relative; z-index: 1; padding: 6rem 2rem; }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: #fff;
+}
+.section-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+@media(max-width:700px){ .about-grid{ grid-template-columns:1fr; } }
+
+.about-card {
+  background: var(--card);
+  border: 1px solid rgba(0,240,255,0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.about-card:hover {
+  border-color: rgba(0,240,255,0.3);
+  box-shadow: var(--glow);
+}
+.about-card p { color: #9aa0c0; line-height: 1.8; font-size: 1.05rem; }
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.project-card.pink::before  { background: radial-gradient(ellipse at top left, rgba(255,60,172,0.12), transparent 70%); }
+.project-card.cyan::before  { background: radial-gradient(ellipse at top left, rgba(0,240,255,0.12), transparent 70%); }
+.project-card.purple::before{ background: radial-gradient(ellipse at top left, rgba(123,47,255,0.12), transparent 70%); }
+
+.project-card:hover { transform: translateY(-6px); }
+.project-card.pink:hover  { border-color: rgba(255,60,172,0.4); box-shadow: var(--glow2); }
+.project-card.cyan:hover  { border-color: rgba(0,240,255,0.4); box-shadow: var(--glow); }
+.project-card.purple:hover{ border-color: rgba(123,47,255,0.4); box-shadow: 0 0 24px rgba(123,47,255,0.35); }
+.project-card:hover::before { opacity: 1; }
+
+.project-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+.project-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #fff;
+}
+.project-card p { color: #7a80a0; font-size: 0.95rem; line-height: 1.7; }
+.project-stat {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.stat-cyan   { color: var(--accent); }
+.stat-pink   { color: var(--accent2); }
+.stat-purple { color: var(--accent3); }
+
+/* ── SOCIALS ── */
+.socials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  text-decoration: none;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.social-card:hover { transform: translateY(-4px); }
+.social-card.yt:hover    { border-color: #ff0000; box-shadow: 0 0 22px rgba(255,0,0,0.3); }
+.social-card.dc:hover    { border-color: #5865f2; box-shadow: 0 0 22px rgba(88,101,242,0.3); }
+.social-card.dcUser:hover{ border-color: var(--accent3); box-shadow: 0 0 22px rgba(123,47,255,0.3); }
+.social-card.rb:hover    { border-color: #00b2ff; box-shadow: 0 0 22px rgba(0,178,255,0.3); }
+
+.social-icon { font-size: 1.8rem; flex-shrink: 0; }
+.social-info { display: flex; flex-direction: column; }
+.social-platform { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.1rem; }
+.social-handle { font-weight: 600; color: #fff; font-size: 1rem; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+footer span {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.2), transparent);
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+/* ── RESPONSIVE NAV ── */
+@media(max-width:600px){
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.8rem; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+
+  <nav>
+    <div class="nav-logo">MrJojo</div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#projects">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section id="hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+
+```
+<p class="hero-tag">Portfolio &mdash; Game Dev &amp; Creator</p>
+<h1 class="hero-name">MrJojo</h1>
+<p class="hero-subtitle">Roblox Developer · Game Manager · YouTuber</p>
+
+<div class="hero-badges">
+  <span class="badge badge-cyan">70M+ Visites Roblox</span>
+  <span class="badge badge-pink">Game Manager Rovoice</span>
+  <span class="badge badge-purple">YouTuber</span>
+</div>
+
+<div class="hero-scroll">
+  Scroll
+  <span></span>
+</div>
+```
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label">// Qui suis-je</p>
+      <h2 class="section-title">À <em>propos</em></h2>
+
+```
+  <div class="about-grid">
+    <div class="about-card">
+      <p>
+        Je suis <strong style="color:#fff">MrJojo</strong>, développeur Roblox passionné et créateur de contenu. 
+        Depuis plusieurs années, je construis des expériences gaming qui rassemblent des millions de joueurs à travers le monde.
+      </p>
+    </div>
+    <div class="about-card">
+      <p>
+        En tant que <strong style="color:#fff">Game Manager de Rovoice</strong>, je supervise l'une des expériences Roblox les plus innovantes — un jeu intégrant le voice chat en temps réel pour une immersion totale.
+      </p>
+    </div>
+    <div class="about-card">
+      <p>
+        Mon jeu Roblox personnel dépasse les <strong style="color:var(--accent)">70 millions de visites</strong>, une preuve de l'engagement de la communauté et de la qualité des expériences que je crée.
+      </p>
+    </div>
+    <div class="about-card">
+      <p>
+        Sur <strong style="color:#fff">YouTube</strong> via ma chaîne <strong style="color:var(--accent2)">Amped Music Co</strong>, je partage également ma passion pour la musique et le gaming avec ma communauté grandissante.
+      </p>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="section-inner">
+      <p class="section-label">// Ce que je fais</p>
+      <h2 class="section-title">Mes <em>Projets</em></h2>
+
+```
+  <div class="projects-grid">
+
+    <div class="project-card pink">
+      <div class="project-icon">🎮</div>
+      <h3>Mon Jeu Roblox</h3>
+      <p>
+        Une expérience Roblox créée de A à Z — game design, scripting, map building. 
+        Un projet qui attire des joueurs du monde entier.
+      </p>
+      <div class="project-stat stat-pink">🔥 70 000 000+ visites</div>
+    </div>
+
+    <div class="project-card cyan">
+      <div class="project-icon">🎙️</div>
+      <h3>Rovoice — Game Manager</h3>
+      <p>
+        Rovoice est un jeu Roblox révolutionnaire intégrant le voice chat natif. 
+        En tant que Game Manager, je gère le développement et la communauté du projet.
+      </p>
+      <div class="project-stat stat-cyan">📡 Jeu Roblox Voice Chat</div>
+    </div>
+
+    <div class="project-card purple">
+      <div class="project-icon">🎵</div>
+      <h3>Amped Music Co — YouTube</h3>
+      <p>
+        Ma chaîne YouTube dédiée à la musique et à l'univers du gaming. 
+        Contenu original, musique et bien plus encore.
+      </p>
+      <div class="project-stat stat-purple">▶ @ampedmusicco</div>
+    </div>
+
+  </div>
+</div>
+```
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT / SOCIALS -->
+
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">// Me retrouver</p>
+      <h2 class="section-title">Mes <em>Réseaux</em></h2>
+
+```
+  <div class="socials-grid">
+
+    <!-- YouTube -->
+    <a class="social-card yt"
+       href="https://youtube.com/@ampedmusicco?si=L1HJHxxeJaiPtofE"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">▶️</div>
+      <div class="social-info">
+        <span class="social-platform">YouTube</span>
+        <span class="social-handle">@ampedmusicco</span>
+      </div>
+    </a>
+
+    <!-- Discord Server -->
+    <a class="social-card dc"
+       href="https://discord.gg/rovoice"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">💬</div>
+      <div class="social-info">
+        <span class="social-platform">Discord — Serveur Rovoice</span>
+        <span class="social-handle">discord.gg/rovoice</span>
+      </div>
+    </a>
+
+    <!-- Discord User -->
+    <a class="social-card dcUser"
+       href="https://discord.com/users/jojolevrai_3"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">🎮</div>
+      <div class="social-info">
+        <span class="social-platform">Discord</span>
+        <span class="social-handle">jojolevrai_3</span>
+      </div>
+    </a>
+
+    <!-- Roblox -->
+    <a class="social-card rb"
+       href="https://www.roblox.com/users/search?keyword=jojolevrai_3"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">🟦</div>
+      <div class="social-info">
+        <span class="social-platform">Roblox</span>
+        <span class="social-handle">jojolevrai_3</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    &copy; 2025 <span>MrJojo</span> &mdash; Tous droits réservés
+  </footer>
+
+</body>
+</html>
